@@ -30,7 +30,7 @@ window.LINKTREE_CONFIG = {
     projects: { de: "Was ich sonst so mache", en: "What else I do", es: "Lo que hago además" },
     supportMe: { de: "Support me", en: "Support me", es: "Apóyame" },
     cryptoTitle: { de: "Support via Krypto", en: "Support via crypto", es: "Apoyo con cripto" },
-    cryptoHint: { de: "Antippen, um die Adresse zu kopieren", en: "Tap to copy the address", es: "Toca para copiar la dirección" },
+    cryptoHint: { de: "Währung antippen, Adresse wird kopiert", en: "Tap a coin to copy its address", es: "Toca una moneda para copiar su dirección" },
     addressLabel: { de: "{coin}-Adresse kopieren", en: "Copy {coin} address", es: "Copiar dirección de {coin}" },
     addressCopied: { de: "{coin}-Adresse kopiert", en: "{coin} address copied", es: "Dirección de {coin} copiada" },
     shopButton: { de: "Zum Shop", en: "Go to shop", es: "Ir a la tienda" },

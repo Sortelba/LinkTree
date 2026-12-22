@@ -103,14 +103,32 @@
         <span class="arrow" aria-hidden="true">→</span>
       </a>`;
 
-  // Karte mit Krypto-Adressen zum Kopieren
+  // Währungs-Icons. Andere Währungen zeigen ihr Kürzel.
+  const COINS = {
+    BTC: '<circle cx="16" cy="16" r="16" fill="#f7931a"/><g transform="rotate(14 16 16)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M12.500 9.500v13M10 9.500h7.200a3.200 3.200 0 010 6.400h-4.700M17.200 15.900h.8a3.300 3.300 0 010 6.600h-8"/><path d="M14 6.300v3M17.500 6.300v3M14 22.700v3M17.500 22.700v3" stroke-width="2"/></g>',
+    ETH: '<circle cx="16" cy="16" r="16" fill="#627eea"/><g fill="#fff"><path d="M16 4.500l7 11.700-7 4.100-7-4.100z" opacity=".75"/><path d="M16 4.500v15.800l-7-4.100z"/><path d="M9 17.800l7 4.100 7-4.100-7 9.700z" opacity=".75"/><path d="M9 17.800l7 4.100v5.600z"/></g>',
+    SOL: '<defs><linearGradient id="sol" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9945ff"/><stop offset="1" stop-color="#14f195"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="#000"/><g fill="url(#sol)"><path d="M10.500 9h14l-3 3.400h-14z"/><path d="M7.500 14.300h14l3 3.400h-14z"/><path d="M10.500 19.600h14l-3 3.400h-14z"/></g>',
+  };
+  const coinIcon = (coin) => {
+    const key = String(coin).trim().toUpperCase();
+    return Object.hasOwn(COINS, key) ? `<svg viewBox="0 0 32 32" aria-hidden="true">${COINS[key]}</svg>` : `<span class="coin-letters">${esc(key.slice(0, 4))}</span>`;
+  };
+
+  // Krypto: erst nur Icons. Antippen zeigt die Adresse und kopiert sie.
   const cryptoCard = (coins) => `
       <article class="crypto">
         <strong>${esc(T("cryptoTitle"))}</strong>
         <p>${esc(T("cryptoHint"))}</p>
+        <div class="coins">
+          ${coins
+            .map(
+              (c, i) => `<button type="button" class="coin-btn" aria-expanded="false" aria-controls="coin-${i}" aria-label="${esc(T("addressLabel", { coin: c.coin }))}">${coinIcon(c.coin)}<span>${esc(c.coin)}</span></button>`
+            )
+            .join("")}
+        </div>
         ${coins
           .map(
-            (c) => `<button type="button" class="code-btn" data-code="${esc(c.address)}" data-coin="${esc(c.coin)}" aria-label="${esc(T("addressLabel", { coin: c.coin }))}"><span class="coin">${esc(c.coin)}</span><span class="address">${esc(c.address)}</span><span class="copy-ic">${COPY_ICON}</span></button>`
+            (c, i) => `<button type="button" class="code-btn" id="coin-${i}" hidden data-code="${esc(c.address)}" data-coin="${esc(c.coin)}" aria-label="${esc(T("addressLabel", { coin: c.coin }))}"><span class="address">${esc(c.address)}</span><span class="copy-ic">${COPY_ICON}</span></button>`
           )
           .join("")}
       </article>`;
@@ -162,7 +180,18 @@
   };
 
   document.addEventListener("click", async (e) => {
-    const btn = e.target.closest(".code-btn");
+    let btn = e.target.closest(".code-btn");
+    const coinBtn = e.target.closest(".coin-btn");
+    if (coinBtn) {
+      const open = coinBtn.getAttribute("aria-expanded") !== "true";
+      document.querySelectorAll(".coin-btn").forEach((b) => {
+        const on = open && b === coinBtn;
+        b.setAttribute("aria-expanded", String(on));
+        $(b.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (!open) return; // zweites Antippen klappt nur zu
+      btn = $(coinBtn.getAttribute("aria-controls"));
+    }
     if (!btn) return;
     const { code, coin } = btn.dataset;
     const ok = await copy(code);

@@ -237,7 +237,22 @@ h2 {
 .crypto strong { font-size: 16px; }
 .crypto p { color: var(--muted); font-size: 14px; }
 .crypto .code-btn { width: 100%; margin-top: 10px; text-align: left; }
-.crypto .coin { width: 36px; flex-shrink: 0; }
+.crypto .code-btn[hidden] { display: none; }
+.coins { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.coin-btn {
+  flex: 1 1 72px;
+  display: grid; justify-items: center; gap: 6px;
+  padding: 12px 8px;
+  background: transparent; color: var(--text);
+  border: 1.5px solid var(--border); border-radius: 12px;
+  font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.coin-btn svg, .coin-letters { width: 40px; height: 40px; border-radius: 50%; }
+.coin-letters { display: grid; place-items: center; background: var(--border); font-size: 11px; }
+.coin-btn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.coin-btn[aria-expanded="true"] { border-color: var(--accent); }
 .crypto .address {
   flex: 1; min-width: 0;
   font-family: ui-monospace, Menlo, Consolas, monospace;
