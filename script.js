@@ -76,7 +76,7 @@
   // ---------- Karten ----------
   const logoHtml = (s) => (s.logo ? `<img src="${esc(s.logo)}" alt="">` : esc(initials(s.name)));
 
-  // Karte mit Rabattcode (Sponsoren, oder Affiliate-Einträge mit Code)
+  // Karte mit Rabattcode (Sponsoren)
   const codeCard = (s) => `
       <article class="sponsor">
         <div class="logo">${logoHtml(s)}</div>
@@ -89,17 +89,35 @@
         </div>
       </article>`;
 
-  const linkCard = (s, rel) => `
-      <a class="project" href="${esc(s.url)}" target="_blank" rel="${rel}">
+  const shopCard = (s) => `
+      <a class="project" href="${esc(s.url)}" target="_blank" rel="noopener">
         <span class="logo">${logoHtml(s)}</span>
         <span class="project-text"><strong>${esc(s.name)}</strong><span>${esc(tr(s.description))}</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>`;
 
-  const renderShops = (id, items, rel) => {
-    items = items || [];
-    $(id).innerHTML = items.map((s) => (s.code ? codeCard(s) : linkCard(s, rel))).join("");
-    $(id).parentElement.hidden = !items.length;
+  const projectCard = (pr) => `
+      <a class="project" href="${esc(pr.url)}" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">${esc(pr.emoji || "🔗")}</span>
+        <span class="project-text"><strong>${esc(tr(pr.title))}</strong><span>${esc(tr(pr.description))}</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>`;
+
+  // Karte mit Krypto-Adressen zum Kopieren
+  const cryptoCard = (coins) => `
+      <article class="crypto">
+        <strong>${esc(T("cryptoTitle"))}</strong>
+        <p>${esc(T("cryptoHint"))}</p>
+        ${coins
+          .map(
+            (c) => `<button type="button" class="code-btn" data-code="${esc(c.address)}" data-coin="${esc(c.coin)}" aria-label="${esc(T("addressLabel", { coin: c.coin }))}"><span class="coin">${esc(c.coin)}</span><span class="address">${esc(c.address)}</span><span class="copy-ic">${COPY_ICON}</span></button>`
+          )
+          .join("")}
+      </article>`;
+
+  const fill = (id, html) => {
+    $(id).innerHTML = html;
+    $(id).parentElement.hidden = !html;
   };
 
   function render() {
@@ -110,21 +128,11 @@
     $("tagline").textContent = tr(p.tagline);
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = T(el.dataset.t)));
 
-    $("sponsors").innerHTML = (cfg.sponsors || []).map(codeCard).join("");
-    $("sponsors").parentElement.hidden = !(cfg.sponsors || []).length;
-    renderShops("affiliate", cfg.affiliate, "noopener sponsored");
-    renderShops("support", cfg.support, "noopener");
-
-    $("projects").innerHTML = (cfg.projects || [])
-      .map(
-        (pr) => `
-      <a class="project" href="${esc(pr.url)}" target="_blank" rel="noopener">
-        <span class="emoji" aria-hidden="true">${esc(pr.emoji || "🔗")}</span>
-        <span class="project-text"><strong>${esc(tr(pr.title))}</strong><span>${esc(tr(pr.description))}</span></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>`
-      )
-      .join("");
+    const me = cfg.supportMe || {};
+    fill("sponsors", (cfg.sponsors || []).map(codeCard).join(""));
+    fill("support", (cfg.support || []).map(shopCard).join(""));
+    fill("projects", (cfg.projects || []).map(projectCard).join(""));
+    fill("supportme", (me.links || []).map(projectCard).join("") + ((me.crypto || []).length ? cryptoCard(me.crypto) : ""));
   }
   render();
 
@@ -156,12 +164,12 @@
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest(".code-btn");
     if (!btn) return;
-    const code = btn.dataset.code;
+    const { code, coin } = btn.dataset;
     const ok = await copy(code);
     if (ok) {
       btn.classList.add("copied");
       btn.lastElementChild.innerHTML = CHECK_ICON;
-      showToast(T("copied", { code }));
+      showToast(coin ? T("addressCopied", { coin }) : T("copied", { code }));
       setTimeout(() => {
         btn.classList.remove("copied");
         btn.lastElementChild.innerHTML = COPY_ICON;

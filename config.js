@@ -28,12 +28,11 @@ window.LINKTREE_CONFIG = {
     sponsors: { de: "Rabattcodes", en: "Discount codes", es: "Códigos de descuento" },
     support: { de: "No Affiliate – just support", en: "No affiliate – just support", es: "Sin afiliación – solo apoyo" },
     projects: { de: "Was ich sonst so mache", en: "What else I do", es: "Lo que hago además" },
-    affiliate: { de: "Affiliate", en: "Affiliate", es: "Afiliados" },
-    affiliateNote: {
-      de: "Wenn du über diese Links kaufst oder dich anmeldest, bekomme ich eine kleine Provision. Für dich ändert sich nichts.",
-      en: "If you buy or sign up through these links, I earn a small commission. Nothing changes for you.",
-      es: "Si compras o te registras con estos enlaces, recibo una pequeña comisión. Para ti no cambia nada.",
-    },
+    supportMe: { de: "Support me", en: "Support me", es: "Apóyame" },
+    cryptoTitle: { de: "Support via Krypto", en: "Support via crypto", es: "Apoyo con cripto" },
+    cryptoHint: { de: "Antippen, um die Adresse zu kopieren", en: "Tap to copy the address", es: "Toca para copiar la dirección" },
+    addressLabel: { de: "{coin}-Adresse kopieren", en: "Copy {coin} address", es: "Copiar dirección de {coin}" },
+    addressCopied: { de: "{coin}-Adresse kopiert", en: "{coin} address copied", es: "Dirección de {coin} copiada" },
     shopButton: { de: "Zum Shop", en: "Go to shop", es: "Ir a la tienda" },
     copyLabel: { de: "Code {code} kopieren", en: "Copy code {code}", es: "Copiar código {code}" },
     copied: { de: "Code „{code}“ kopiert", en: "Code “{code}” copied", es: "Código «{code}» copiado" },
@@ -61,33 +60,6 @@ window.LINKTREE_CONFIG = {
     },
   ],
 
-  // Affiliate-Links – hier deine persönlichen Affiliate-Links eintragen
-  affiliate: [
-    {
-      name: "skatedeluxe",
-      description: { de: "Skate-Onlineshop", en: "Online skate shop", es: "Tienda de skate online" },
-      discount: { de: "5 € Neukunden", en: "€5 new customers", es: "5 € nuevos clientes" },
-      code: "127F-076B-B5D6",
-      note: {
-        de: "Für Neukunden ab 50 € Bestellwert · gültig bis 06.01.2027",
-        en: "For new customers on orders from €50 · valid until 6 Jan 2027",
-        es: "Para nuevos clientes con pedidos desde 50 € · válido hasta el 06/01/2027",
-      },
-      url: "https://www.skatedeluxe.com/de/", // TODO: Affiliate-Link eintragen
-      logo: "",
-    },
-    {
-      name: "Trade Republic",
-      description: {
-        de: "Investieren, bezahlen & sparen – mit Willkommensbonus",
-        en: "Invest, pay & save – with a welcome bonus",
-        es: "Invierte, paga y ahorra – con bono de bienvenida",
-      },
-      url: "https://refnocode.trade.re/tc62gcs2",
-      logo: "",
-    },
-  ],
-
   // Shops, die du einfach so supportest – kein Affiliate, kein Code
   support: [
     {
@@ -103,45 +75,9 @@ window.LINKTREE_CONFIG = {
       logo: "",
     },
     {
-      name: "La Mezca Skateshop",
-      description: { de: "Skateshop", en: "Skate shop", es: "Tienda de skate" },
-      url: "https://la-mezca-skateshop.sumupstore.com/",
-      logo: "",
-    },
-    {
       name: "Concretewave Skateshop",
       description: { de: "Skateshop in Köln-Ehrenfeld", en: "Skate shop in Cologne-Ehrenfeld", es: "Tienda de skate en Colonia-Ehrenfeld" },
       url: "https://www.concretewave.de/",
-      logo: "",
-    },
-    {
-      name: "Skateshop Konstanz",
-      description: { de: "Skateshop von Skatern für Skater", en: "By skaters, for skaters", es: "De skaters para skaters" },
-      url: "http://www.skateshop-konstanz.de/",
-      logo: "",
-    },
-    {
-      name: "Boardshop",
-      description: { de: "Skateshop", en: "Skate shop", es: "Tienda de skate" },
-      url: "https://www.boardshop.de/",
-      logo: "",
-    },
-    {
-      name: "Mantis Skateshop",
-      description: { de: "Skateboards, Skate Gear & Streetwear", en: "Skateboards, skate gear & streetwear", es: "Skateboards, equipo y streetwear" },
-      url: "https://mantisshop.de/",
-      logo: "",
-    },
-    {
-      name: "Kailua Skateshop",
-      description: { de: "Skateshop in Lübeck – seit 1998", en: "Skate shop in Lübeck – since 1998", es: "Tienda de skate en Lübeck – desde 1998" },
-      url: "https://kailua-skateshop.de/",
-      logo: "",
-    },
-    {
-      name: "Vamos Skateshop",
-      description: { de: "Decks, Trucks, Wheels & Streetwear", en: "Decks, trucks, wheels & streetwear", es: "Tablas, ejes, ruedas y streetwear" },
-      url: "https://www.vamos-skateshop.com/",
       logo: "",
     },
   ],
@@ -171,12 +107,6 @@ window.LINKTREE_CONFIG = {
       emoji: "🎬",
     },
     {
-      title: { de: "Mein Merch Shop", en: "My merch shop", es: "Mi tienda de merch" },
-      description: { de: "Shirts, Hoodies & Sticker", en: "Shirts, hoodies & stickers", es: "Camisetas, sudaderas y pegatinas" },
-      url: "https://sortelba.myspreadshop.de/",
-      emoji: "👕",
-    },
-    {
       title: "Solide",
       description: { de: "Meine Skate-Brand", en: "My skate brand", es: "Mi marca de skate" },
       url: "https://solide.myspreadshop.de/",
@@ -199,6 +129,29 @@ window.LINKTREE_CONFIG = {
       emoji: "📍",
     },
   ],
+
+  // Support me – Links und Krypto-Adressen (Antippen kopiert die Adresse)
+  supportMe: {
+    links: [
+      {
+        title: { de: "5 € schicken", en: "Send €5", es: "Enviar 5 €" },
+        description: { de: "Über PayPal", en: "Via PayPal", es: "Por PayPal" },
+        url: "https://paypal.me/sortelba/5EUR",
+        emoji: "💸",
+      },
+      {
+        title: { de: "Mein Merch Shop", en: "My merch shop", es: "Mi tienda de merch" },
+        description: { de: "Shirts, Hoodies & Sticker", en: "Shirts, hoodies & stickers", es: "Camisetas, sudaderas y pegatinas" },
+        url: "https://sortelba.myspreadshop.de/",
+        emoji: "👕",
+      },
+    ],
+    crypto: [
+      { coin: "SOL", address: "9Vz8dvJjrs8ehxzrqYrgc1aEUxevxbskQwABvU99FbPB" },
+      { coin: "BTC", address: "bc1pql0hcqjphttd0w9hg3dul06pdpx7y4alyv29j2l7dcxmuwv0hcmq2vehmh" },
+      { coin: "ETH", address: "0x429d34BEdc92d111976f884048BFA7D089b45e1f" },
+    ],
+  },
 
   footer: "© 2026 Sortelba",
 };

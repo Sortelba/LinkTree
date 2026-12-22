@@ -1,10 +1,10 @@
 # LinkTree
 
-Meine Link-in-Bio-Seite: Socials, Sponsoren mit Rabattcodes und meine Projekte.
+Meine Link-in-Bio-Seite: Socials, Sponsoren mit Rabattcodes, meine Projekte und Support-Möglichkeiten.
 
 ## Inhalte anpassen
 
-Alles steht in **`config.js`**: Name, Bio, Profilbild, Social-Links, Sponsoren (inkl. Rabattcode) und Projekte.
+Alles steht in **`config.js`**: Name, Bio, Profilbild, Social-Links, Sponsoren (inkl. Rabattcode), Shops, Projekte und „Support me“ (PayPal, Merch, Krypto-Adressen).
 Bilder (Profilbild, Sponsoren-Logos) in einen Ordner `assets/` legen und dort den Pfad eintragen, z. B. `"assets/avatar.jpg"`.
 
 ## Online stellen (GitHub Pages)

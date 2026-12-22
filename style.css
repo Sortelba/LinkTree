@@ -95,7 +95,6 @@ h2 {
   color: var(--muted);
   margin: 0 4px 12px;
 }
-.note { color: var(--muted); font-size: 13px; margin: -6px 4px 12px; line-height: 1.4; }
 .list { display: flex; flex-direction: column; gap: 12px; }
 
 /* ---------- Sponsor card ---------- */
@@ -202,6 +201,8 @@ h2 {
   padding: 12px 14px;
   border-radius: 14px;
 }
+/* Bei ungerader Anzahl füllt die letzte Kachel die Zeile */
+#support .project:last-child:nth-child(odd) { grid-column: 1 / -1; }
 #support .project .logo { display: none; }
 #support .project-text { width: 100%; }
 #support .project-text strong { font-size: 15px; line-height: 1.25; }
@@ -214,6 +215,24 @@ h2 {
   margin-top: 2px;
 }
 #support .arrow { display: none; }
+
+/* ---------- Krypto-Adressen ---------- */
+.crypto {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.crypto strong { font-size: 16px; }
+.crypto p { color: var(--muted); font-size: 14px; }
+.crypto .code-btn { width: 100%; margin-top: 10px; text-align: left; }
+.crypto .coin { width: 36px; flex-shrink: 0; }
+.crypto .address {
+  flex: 1; min-width: 0;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px; font-weight: 400; line-height: 1.4;
+  overflow-wrap: anywhere;
+}
 
 footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; }
 
