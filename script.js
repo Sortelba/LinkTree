@@ -18,6 +18,23 @@
     web: '<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-3a15.7 15.7 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.4 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h3a15.7 15.7 0 001.4 3.6A8 8 0 015.1 16zm3-8h-3a8 8 0 014.4-3.6C8.9 5.5 8.4 6.7 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.4-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.7a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 01-4.4 3.6zm1.8-5.6a16.5 16.5 0 000-4h3.4a8.2 8.2 0 010 4h-3.4z"/>',
   };
 
+  // Beschriftung der Social-Kacheln. Ein "title" in config.js hat Vorrang.
+  const SOCIAL_TITLES = {
+    instagram: { de: "Mein Instagram", en: "My Instagram", es: "Mi Instagram" },
+    tiktok: { de: "Mein TikTok", en: "My TikTok", es: "Mi TikTok" },
+    youtube: { de: "Mein YouTube-Kanal", en: "My YouTube channel", es: "Mi canal de YouTube" },
+    x: { de: "Mein X", en: "My X", es: "Mi X" },
+    twitch: { de: "Mein Twitch", en: "My Twitch", es: "Mi Twitch" },
+    facebook: { de: "Mein Facebook", en: "My Facebook", es: "Mi Facebook" },
+    snapchat: { de: "Mein Snapchat", en: "My Snapchat", es: "Mi Snapchat" },
+    threads: { de: "Mein Threads", en: "My Threads", es: "Mi Threads" },
+    discord: { de: "Mein Discord", en: "My Discord", es: "Mi Discord" },
+    spotify: { de: "Mein Spotify", en: "My Spotify", es: "Mi Spotify" },
+    github: { de: "Mein GitHub", en: "My GitHub", es: "Mi GitHub" },
+    mail: { de: "Schreib mir", en: "Email me", es: "Escríbeme" },
+    web: { de: "Meine Website", en: "My website", es: "Mi web" },
+  };
+
   const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V5a2 2 0 012-2h9a2 2 0 012 2v9a2 2 0 01-2 2h-3M5 8h9a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2v-9a2 2 0 012-2z"/></svg>';
   const CHECK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
@@ -51,14 +68,6 @@
   $("name").textContent = p.name;
   $("avatar").innerHTML = p.avatar ? `<img src="${esc(p.avatar)}" alt="${esc(p.name)}">` : esc(initials(p.name));
 
-  $("socials").innerHTML = cfg.socials
-    .map((s) => {
-      const isMail = s.url.startsWith("mailto:");
-      return `<a href="${esc(s.url)}" ${isMail ? "" : 'target="_blank" rel="noopener"'} aria-label="${esc(s.icon)}">
-        <svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.icon] || ICONS.web}</svg></a>`;
-    })
-    .join("");
-
   $("footer").textContent = cfg.footer || "";
 
   // ---------- Sprachumschalter ----------
@@ -88,6 +97,12 @@
           <a class="shop-btn" href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${esc(T("shopButton"))}</a>
         </div>
       </article>`;
+
+  const socialCard = (s) => `
+      <a href="${esc(s.url)}" ${s.url.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.icon] || ICONS.web}</svg>
+        <span>${esc(tr(s.title || SOCIAL_TITLES[s.icon] || s.icon))}</span>
+      </a>`;
 
   const shopCard = (s) => `
       <a class="project" href="${esc(s.url)}" target="_blank" rel="noopener">
@@ -145,6 +160,8 @@
 
     $("tagline").textContent = tr(p.tagline);
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = T(el.dataset.t)));
+
+    $("socials").innerHTML = (cfg.socials || []).map(socialCard).join("");
 
     const me = cfg.supportMe || {};
     fill("sponsors", (cfg.sponsors || []).map(codeCard).join(""));

@@ -41,6 +41,8 @@ window.LINKTREE_CONFIG = {
 
   // Verfügbare Icons: instagram, tiktok, youtube, x, twitch, facebook,
   // snapchat, threads, discord, spotify, github, mail, web
+  // Die Beschriftung der Kachel kommt automatisch ("Mein TikTok" usw.).
+  // Eigener Text: title: { de: "...", en: "...", es: "..." } ergänzen.
   socials: [
     { icon: "instagram", url: "https://instagram.com/sortelba" },
     { icon: "tiktok", url: "https://tiktok.com/@sortelba" },
