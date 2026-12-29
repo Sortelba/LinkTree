@@ -93,13 +93,13 @@ window.LINKTREE_CONFIG = {
       emoji: "📰",
     },
     {
-      title: "Asphalt Flucht",
+      title: "Sortys Spiele",
       description: {
-        de: "Mein Skate-Game – direkt im Browser spielen",
-        en: "My skate game – play right in your browser",
-        es: "Mi juego de skate – juega directamente en el navegador",
+        de: "Meine Spiele – direkt im Browser spielen",
+        en: "My games – play right in your browser",
+        es: "Mis juegos – juega directamente en el navegador",
       },
-      url: "https://sortelba.github.io/AsphaltEscape/",
+      url: "https://sortelba.github.io/sortys-spiele/",
       emoji: "🎮",
     },
     {
